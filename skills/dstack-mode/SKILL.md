@@ -54,6 +54,7 @@ Before modifying logic or introducing new state:
 - **`principle-boundary-discipline`**: Concentrate input parsing and error handling at boundaries; keep internal functions pure.
 - **`principle-redesign-from-first-principles`**: Redesign as if the requirement were foundational; never just bolt on symptom guards.
 - **`principle-exhaust-the-design-space`**: For novel UI or architectural patterns, compare 2–3 side-by-side prototypes first.
+- **`principle-experience-first`**: Put user and operator experience before implementation convenience; design interactions from user ergonomics down to plumbing.
 
 ### Phase 4: Implementation & Refactoring
 - **`principle-subtract-before-you-add`**: Eliminate dead code, redundant wrappers, and obsolete validators before adding new logic.
@@ -61,6 +62,7 @@ Before modifying logic or introducing new state:
 - **`principle-minimize-reader-load`**: Collapse single-caller wrappers and shrink mutable state scope.
 - **`principle-sequence-verifiable-units`**: Break work into small, independently testable brackets. Keep tests green at every step.
 - **`principle-migrate-callers-then-delete-legacy-apis`**: Migrate callers and delete old internal APIs in the same wave.
+- **`principle-outcome-oriented-execution`**: Move directly toward the target architecture during multi-step migrations; avoid half-baked intermediate abstractions.
 - **`principle-make-operations-idempotent`**: Design operations to converge to the same correct state regardless of retries or restarts.
 - **`principle-build-the-lever`**: For non-trivial or repetitive tasks, build deterministic scripts, generators, or codemods rather than performing manual edits.
 
@@ -88,6 +90,7 @@ Before declaring any task complete:
   - User-facing flows $\to$ Generate or run **`create-verification`** / **`maintain-verification`**.
   - Concurrency, invariants, state machines $\to$ Generate or run **`create-formal-verification`** / **`maintain-formal-verification`** (visualized with **`statechart`**).
 - **Code & Prose Hygiene**:
+  - Encode recurring manual lessons into tests, types, or linter rules with **`principle-encode-lessons-in-structure`**.
   - Clean redundant comments and workarounds with **`no-comments`**.
   - Prune agent-facing instructions and convert enforceable rules into tests/types with **`no-prose`**.
   - Format all communications and documentation with **`unslop`**.
