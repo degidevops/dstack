@@ -97,3 +97,8 @@ Before declaring any task complete:
   - Clean redundant comments and workarounds with **`no-comments`**.
   - Prune agent-facing instructions and convert enforceable rules into tests/types with **`no-prose`**.
   - Format all communications and documentation with **`unslop`**.
+
+### Phase 8: Telemetry & Self-Evolution Integration (`mcness`)
+- For long-running sessions, regressions, or tool failures:
+  - Verify that execution anomalies and corrections are captured into the signal ledger (`evolution/ledger/signals.jsonl`).
+  - Rely on out-of-band `mcness` watcher daemons (`evolution/builder/watch.ts`) to run deterministic benchmarks, cluster failures, and propose L3 mutations safely under L1 constitutional gates.
