@@ -1,0 +1,6 @@
+[submodule "apps/pi-swarm-suite"]
+	path = apps/pi-swarm-suite
+	url = https://github.com/degidevops/pi-swarm-suite.git
+[submodule "apps/mcness"]
+	path = apps/mcness
+	url = https://github.com/degidevops/mcness.git
