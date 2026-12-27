@@ -75,17 +75,31 @@ Evaluation harness and telemetry recorder for agentic execution:
 
 1. **Verify Over Assume**: Never accept "it compiles" or self-reports. Validate directly on the real artifact (`principle-prove-it-works`).
 2. **Read Before Modifying**: Trace mechanisms (`how`) and uncover historical rationale (`why`) before touching code.
-3. **Structured Clarification**: Relentlessly clarify ambiguous requirements one question at a time before implementation (`grill`).
-4. **Model the Domain**: Represent domain states with state machines and discriminated unions; make invalid states unrepresentable (`principle-model-the-domain`).
-5. **Boundary Discipline**: Concentrate input parsing and error handling at edges; keep internal functions pure (`principle-boundary-discipline`).
-6. **Root-Cause Resolution**: Fix bugs at their origin. Never bolt on symptom guards (`principle-fix-root-causes`).
-7. **Premise Invalidation**: When two or more fixes for an issue fail, challenge the underlying assumption (`principle-attack-the-premise`).
-8. **Subtract Before Adding**: Eliminate dead code, obsolete validators, and redundant wrappers first (`principle-subtract-before-you-add`).
-9. **Build the Lever**: Build deterministic scripts, generators, or subagent workflows for non-trivial tasks (`principle-build-the-lever`).
-10. **Safe Parallel Isolation**: Isolate writers with git worktrees and distinct file scopes before introducing locks (`principle-separate-before-serializing-shared-state`).
-11. **Guard the Context Window**: Offload bulk payloads to subagents; keep dense summaries in the lead thread (`principle-guard-the-context-window`).
-12. **Idempotence**: Operations must converge to the same correct state across retries and crashes (`principle-make-operations-idempotent`).
-13. **High Signal, Zero Slop**: Eliminate AI conversational filler, comment clutter, and un-enforced text rules (`unslop`, `no-comments`, `no-prose`).
+3. **Structured Clarification**: Relentlessly clarify ambiguous requirements one question at a time before implementation (`grill`, `reframe`).
+4. **Foundational Thinking**: Shape data structures and core types before writing logic (`principle-foundational-thinking`).
+5. **Model the Domain**: Represent domain states with state machines and discriminated unions; make invalid states unrepresentable (`principle-model-the-domain`).
+6. **Type System Discipline**: Reject impossible states and parse external data strictly at boundaries (`principle-type-system-discipline`, `typescript-best-practices`).
+7. **Boundary Discipline**: Concentrate input parsing and error handling at edges; keep internal functions pure (`principle-boundary-discipline`).
+8. **Redesign from First Principles**: Redesign as if new requirements were foundational; never just bolt on symptom guards (`principle-redesign-from-first-principles`).
+9. **Exhaust the Design Space**: Build and evaluate 2–3 side-by-side prototypes when exploring novel design spaces (`principle-exhaust-the-design-space`).
+10. **Experience First**: Prioritize user and operator ergonomics over implementation convenience (`principle-experience-first`).
+11. **Never Block on the Human**: Proceed autonomously on reversible decisions; align on irreversible ones (`principle-never-block-on-the-human`).
+12. **Root-Cause Resolution**: Fix faults at their source rather than masking symptoms (`principle-fix-root-causes`).
+13. **Premise Invalidation**: When two or more fixes for an issue fail, stop and challenge the underlying assumption (`principle-attack-the-premise`).
+14. **Explain the Number**: Validate every performance metric against hardware limiters and rule out noise (`principle-explain-the-number`, `benchmark-checklist`).
+15. **Subtract Before Adding**: Eliminate dead code, obsolete validators, and redundant wrappers first (`principle-subtract-before-you-add`).
+16. **Laziness Protocol**: Bias toward deletion, minimal diffs, and single sources of truth (`principle-laziness-protocol`).
+17. **Minimize Reader Load**: Collapse single-caller wrappers and shrink mutable scope (`principle-minimize-reader-load`).
+18. **Sequence Verifiable Units**: Break multi-step work into small, independently testable brackets (`principle-sequence-verifiable-units`).
+19. **Migrate Callers Then Delete Legacy**: Migrate callers and drop old internal APIs in the same wave (`principle-migrate-callers-then-delete-legacy-apis`).
+20. **Outcome-Oriented Execution**: Move directly toward target architecture during migrations without half-way cruft (`principle-outcome-oriented-execution`).
+21. **Build the Lever**: Build deterministic scripts, generators, or subagent workflows for non-trivial tasks (`principle-build-the-lever`).
+22. **Safe Parallel Isolation**: Isolate writers with git worktrees and distinct file scopes before introducing locks (`principle-separate-before-serializing-shared-state`).
+23. **Guard the Context Window**: Offload bulk payloads to subagents; keep dense summaries in the lead thread (`principle-guard-the-context-window`).
+24. **Idempotence**: Operations must converge to the same correct state across retries and crashes (`principle-make-operations-idempotent`).
+25. **Test Behavior, Not Implementation**: Assert what external consumers observe, not private helpers or call order (`principle-test-behavior-not-implementation`).
+26. **Encode Lessons in Structure**: Turn recurring manual lessons into types, linter rules, or tests rather than prose (`principle-encode-lessons-in-structure`).
+27. **High Signal, Zero Slop**: Eliminate AI conversational filler, comment clutter, and unenforced text rules (`unslop`, `no-comments`, `no-prose`).
 
 ---
 
@@ -95,11 +109,12 @@ Invoke **`dstack-mode`** (`/dstack-mode`) for complex engineering tasks. It rout
 0. **Context Recovery**: Rebuild working context when resuming work (`recall`).
 1. **Clarification & Alignment**: Relentless scoping & domain terminology calibration (`grill`, `reframe`).
 2. **Investigation**: Tracing mechanism (`how`) and intent (`why`).
-3. **Architecture & Domain Modeling**: (`foundational-thinking`, `model-the-domain`, `boundary-discipline`, `type-system-discipline`).
+3. **Architecture & Domain Modeling**: (`foundational-thinking`, `model-the-domain`, `boundary-discipline`, `type-system-discipline`, `typescript-best-practices`).
 4. **Implementation**: Minimal diffs and structural levers (`subtract-before-you-add`, `laziness-protocol`, `build-the-lever`, `sequence-verifiable-units`).
-5. **Debugging & Root Cause**: Deep root-cause tracing (`fix-root-causes`, `attack-the-premise`, `explain-the-number`).
+5. **Debugging & Root Cause**: Deep root-cause tracing (`fix-root-causes`, `attack-the-premise`, `explain-the-number`, `benchmark-checklist`).
 6. **Swarm Execution**: Multi-agent delegation via `pi-swarm-suite` (`swarm_delegate`, `swarm_team`, `swarm_workflow`).
-7. **Verification & Quality Gate**: Direct proof on real artifacts (`prove-it-works`, `create-verification`, `create-formal-verification`, `no-comments`, `no-prose`, `unslop`).
+7. **Verification & Quality Gate**: Direct proof on real artifacts (`prove-it-works`, `create-verification`, `create-formal-verification`, `statechart`, `no-comments`, `no-prose`, `unslop`).
+8. **Telemetry & Self-Evolution**: Out-of-band benchmark validation and environment mutation via `mcness`.
 
 ---
 
