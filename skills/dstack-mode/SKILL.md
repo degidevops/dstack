@@ -75,15 +75,16 @@ Before modifying logic or introducing new state:
 - **`principle-explain-the-number`** & **`benchmark-checklist`**: Validate every performance measurement against hardware limiters and rule out noise or cached runs.
 
 ### Phase 6: Multi-Agent Swarm Orchestration (`pi-swarm-suite`)
-When a task is large enough to parallelize or requires independent audit:
-- **Rule Definition**: Define project-local roles with `swarm_agent` (`action: "define"`) with least-privilege tool allowlists.
-- **Task Delegation**:
-  - Independent tasks (parallel research, audits, tests) $\to$ **`swarm_delegate`**.
-  - Interdependent modules or sequential builds $\to$ **`swarm_team`** (with file scopes and worktrees).
-  - Repository-wide fan-out $\to$ **`swarm_workflow`** (fan-out with journaled resume).
-- **Concurrency Guardrails**:
-  - Apply **`principle-separate-before-serializing-shared-state`**: Never let two parallel agents write to the same files; isolate writers with `worktree: true`.
-  - Apply **`principle-guard-the-context-window`**: Offload bulk payloads to subagents; keep dense summaries in the lead thread.
+When a task is large enough to parallelize or requires independent audit, choose the tool based on task shape:
+- **Rule Definition**: Define project-local roles with `swarm_agent` (`action: "define"`) with least-privilege tool allowlists and explicit scope/output contracts.
+- **Task Delegation & Mode Routing**:
+  - **1–3 Quick, Self-Contained Checks / Edits** (narrow scope, synchronous) $\to$ **`swarm_delegate`**. Do not use `swarm_delegate` for multi-file batches or scans $>3$ items.
+  - **Multi-File Audits, Batch Investigations (>3 items), or Map-Reduce Reports** $\to$ **`swarm_workflow`** (Stage 1: `fanout`, Stage 2: `single` reduce; use `background: true` to keep lead thread responsive with journaled state).
+  - **Feature Implementation, Multi-Step Engineering, or Interdependent Modules** $\to$ **`swarm_team`** (shared task graph, dependency tracking, file scopes, and worktree isolation; use `background: true` in interactive sessions).
+- **Concurrency & Safety Guardrails**:
+  - Apply **`principle-separate-before-serializing-shared-state`**: Never assign overlapping files to parallel agents; isolate writers with `worktree: true` or distinct file scopes.
+  - Apply **`principle-guard-the-context-window`**: Offload bulk exploration/payloads to workers; keep dense, scannable summaries in the lead thread.
+  - Never auto-merge team branches: leave merge decisions to operator review via `/swarm merge <team>`.
 
 ### Phase 7: Verification & Quality Gate (Definition of Done)
 Before declaring any task complete:
