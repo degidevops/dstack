@@ -31,7 +31,10 @@ dstack/
 │   ├── create-verification/ # Project-local verification skill generator
 │   ├── grill/        # Relentless one-question-at-a-time alignment & clarification
 │   ├── how/          # Codebase architecture, runtime, and data flow walkthroughs
+│   ├── principle-prove-it-works/ # Principle: verify against real artifacts before declaring done
+│   ├── statechart/   # TLA+ model checking with TLC & Lean 4 proof visualization to Mermaid
 │   ├── teach/        # Deep educational explanations combining mechanism & rationale
+│   ├── unslop/       # Writing rules to eliminate AI patterns, jargon, and chatbot slop
 │   └── why/          # Rationale, design trade-offs, and historical context analysis
 └── README.md         # Repository overview and core principles
 ```
@@ -44,8 +47,11 @@ dstack/
 - **`create-verification`**: Generate project-local verification skills that drive applications like a real user and capture concrete proof across web, CLI, API, bot, or library.
 - **`grill`**: Intensive, step-by-step interview process to drill down from rough ideas to rock-solid requirements before writing a single line of code.
 - **`how`**: Deep-dive architectural walkthroughs explaining how subsystems interact, runtime flows, and module ownership.
-- **`why`**: Root-cause and design-rationale investigations explaining why code was designed in a specific way or why constraints exist.
+- **`principle-prove-it-works`**: Operational principle enforcing direct verification on real artifacts (diff, runtime values, actual runs) instead of proxies or self-reports before declaring completion.
+- **`statechart`**: TLA+ (TLC) model checking and Lean 4 proof visualization converting state exploration and proof trees into human-readable Mermaid diagrams and audit reports.
 - **`teach`**: Layered, comprehensive technical explanations that combine both mechanism (`how`) and motivation (`why`).
+- **`unslop`**: Strict text editing discipline to remove AI tells, hollow buzzwords, chatbot cliches, and decorative formatting.
+- **`why`**: Root-cause and design-rationale investigations explaining why code was designed in a specific way or why constraints exist.
 
 ---
 
