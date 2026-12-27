@@ -22,22 +22,25 @@ description: "Master engineering orchestrator and execution playbook for dstack.
 Execute tasks according to their lifecycle phase, loading the relevant principles and skills:
 
 ```text
-Clarification / Planning ────► Investigation ────► Architecture / Design
-        │                             │                      │
-     [grill]                      [how, why]       [model-the-domain]
-                                                   [boundary-discipline]
-                                                   [foundational-thinking]
-                                                             │
-Verification / Hand-off ◄──── Implementation ◄───────────────┘
-        │                             │
- [prove-it-works]          [build-the-lever]
- [create-verification]     [sequence-verifiable-units]
- [statechart]              [subtract-before-you-add]
- [test-behavior]           [laziness-protocol]
+Pre-Planning / Context ──────► Clarification / Planning ────► Investigation ────► Architecture
+        │                               │                             │                 │
+    [recall]                     [grill, reframe]                 [how, why]    [model-the-domain]
+                                                                                [boundary-discipline]
+                                                                                [foundational-thinking]
+                                                                                          │
+Maintenance / Evolution ◄──── Verification / Hand-off ◄──── Implementation ◄──────────────┘
+        │                               │                             │
+    [reflect]                    [prove-it-works]              [build-the-lever]
+ [no-comments, no-prose]         [create-verification]         [sequence-verifiable-units]
+                                 [statechart, test-behavior]   [subtract-before-you-add]
 ```
 
+### Phase 0: Context Recovery (When Resuming)
+- When starting or resuming work on an ongoing feature or bug, run **`recall`** to rebuild context from prior sessions, git logs, and issue history before making changes.
+
 ### Phase 1: Clarification & Alignment
-- When requirements are ambiguous or decisions carry high architectural impact, run **`grill`**.
+- When requirements are ambiguous or decisions carry high architectural impact, run **`grill`** and **`reframe`**.
+- Use **`reframe`** to identify the canonical engineering vocabulary and borrow proven patterns from neighboring fields before modeling.
 - Do not begin code modification until the user explicitly approves the decision log.
 - Apply **`principle-never-block-on-the-human`** for reversible exploration and prototyping, but align on irreversible changes.
 
@@ -94,3 +97,7 @@ Before declaring any task complete:
   - Clean redundant comments and workarounds with **`no-comments`**.
   - Prune agent-facing instructions and convert enforceable rules into tests/types with **`no-prose`**.
   - Format all communications and documentation with **`unslop`**.
+
+### Phase 8: Post-Task Reflection & Skill Evolution
+- After completing complex sessions or fixing regressions, run **`reflect`** to mine durable learnings and propose targeted improvements to skills in `skills/`.
+- Never modify skills automatically; present *Accepted/Rejected/Backlog* proposals and wait for explicit user approval.

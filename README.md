@@ -36,6 +36,9 @@ dstack/
 │   ├── no-comments/                      # Audit comments, eliminate symptom guards, encode constraints
 │   ├── no-prose/                         # Audit agent prose, replace text rules with code/types/lints
 │   ├── principle-*/                      # 25 core operational principles (see below)
+│   ├── recall/                           # Rebuild working context from prior sessions & git state
+│   ├── reflect/                          # Extract durable lessons and propose updates to skills
+│   ├── reframe/                          # Calibrate expert terminology & borrow neighboring patterns
 │   ├── statechart/                       # TLA+ model checking & Lean 4 proof visualization to Mermaid
 │   ├── teach/                            # Deep educational explanations combining mechanism & rationale
 │   ├── typescript-best-practices/        # Concrete TypeScript type system & architectural patterns
@@ -90,13 +93,15 @@ Evaluation harness and telemetry recorder for agentic execution:
 ## Master Orchestrator: `dstack-mode`
 
 Invoke **`dstack-mode`** (`/dstack-mode`) for complex engineering tasks. It routes tasks through disciplined lifecycle phases:
-1. **Clarification & Alignment** (`grill`)
-2. **Investigation** (`how`, `why`, `teach`)
-3. **Architecture & Domain Modeling** (`foundational-thinking`, `model-the-domain`, `boundary-discipline`, `type-system-discipline`)
-4. **Implementation** (`subtract-before-you-add`, `laziness-protocol`, `build-the-lever`, `sequence-verifiable-units`)
-5. **Debugging & Root Cause** (`fix-root-causes`, `attack-the-premise`, `explain-the-number`)
-6. **Swarm Execution** (`pi-swarm-suite`: `swarm_delegate`, `swarm_team`, `swarm_workflow`)
-7. **Verification & Quality Gate** (`principle-prove-it-works`, `create-verification`, `create-formal-verification`, `no-comments`, `no-prose`, `unslop`)
+0. **Context Recovery**: Rebuild working context when resuming work (`recall`).
+1. **Clarification & Alignment**: Relentless scoping & domain terminology calibration (`grill`, `reframe`).
+2. **Investigation**: Tracing mechanism (`how`) and intent (`why`).
+3. **Architecture & Domain Modeling**: (`foundational-thinking`, `model-the-domain`, `boundary-discipline`, `type-system-discipline`).
+4. **Implementation**: Minimal diffs and structural levers (`subtract-before-you-add`, `laziness-protocol`, `build-the-lever`, `sequence-verifiable-units`).
+5. **Debugging & Root Cause**: Deep root-cause tracing (`fix-root-causes`, `attack-the-premise`, `explain-the-number`).
+6. **Swarm Execution**: Multi-agent delegation via `pi-swarm-suite` (`swarm_delegate`, `swarm_team`, `swarm_workflow`).
+7. **Verification & Quality Gate**: Direct proof on real artifacts (`prove-it-works`, `create-verification`, `create-formal-verification`, `no-comments`, `no-prose`, `unslop`).
+8. **Reflection & Evolution**: Extract durable learnings into skill improvements (`reflect`).
 
 ---
 
