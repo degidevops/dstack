@@ -27,6 +27,7 @@ Personal repository for agentic skills, workflows, and core principles designed 
 ```text
 dstack/
 ├── skills/           # Agent skills and operational playbooks
+│   ├── create-verification/ # Project-local verification skill generator
 │   ├── grill/        # Relentless one-question-at-a-time alignment & clarification
 │   ├── how/          # Codebase architecture, runtime, and data flow walkthroughs
 │   ├── teach/        # Deep educational explanations combining mechanism & rationale
@@ -38,6 +39,7 @@ dstack/
 
 ## Skills
 
+- **`create-verification`**: Generate project-local verification skills that drive applications like a real user and capture concrete proof across web, CLI, API, bot, or library.
 - **`grill`**: Intensive, step-by-step interview process to drill down from rough ideas to rock-solid requirements before writing a single line of code.
 - **`how`**: Deep-dive architectural walkthroughs explaining how subsystems interact, runtime flows, and module ownership.
 - **`why`**: Root-cause and design-rationale investigations explaining why code was designed in a specific way or why constraints exist.
