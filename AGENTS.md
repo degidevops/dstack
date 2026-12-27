@@ -38,6 +38,7 @@ The core mission is eliminating hallucinated progress, sloppy reasoning, and unv
 - Use `disable-model-invocation: true` for principles or internal sub-skills meant to be invoked via orchestrators (`dstack-mode`) rather than directly as user tools.
 - Principles (`skills/principle-*`) must be concrete: include bad vs. good patterns, rationale, and actionable verification steps.
 - Native Integration: Subagent workflows must use `pi-swarm-suite` tools (`swarm_agent`, `swarm_delegate`, `swarm_team`, `swarm_workflow`). Writers must be isolated with `worktree: true` or scoped to non-overlapping paths.
+- Skill Synchronization: Run `./scripts/sync-skills.sh` after adding or editing skills to deploy them to `~/.pi/agent/skills/`.
 
 ## 4. Verification Gate (Definition of Done)
 
