@@ -28,10 +28,10 @@ Pre-Planning / Context ──────► Clarification / Planning ───�
                                                                                 [boundary-discipline]
                                                                                 [foundational-thinking]
                                                                                           │
-Maintenance / Evolution ◄──── Verification / Hand-off ◄──── Implementation ◄──────────────┘
+Quality Gate / Hygiene ◄───── Verification / Hand-off ◄──── Implementation ◄──────────────┘
         │                               │                             │
-    [reflect]                    [prove-it-works]              [build-the-lever]
- [no-comments, no-prose]         [create-verification]         [sequence-verifiable-units]
+ [no-comments, no-prose]         [prove-it-works]              [build-the-lever]
+                                 [create-verification]         [sequence-verifiable-units]
                                  [statechart, test-behavior]   [subtract-before-you-add]
 ```
 
@@ -97,7 +97,3 @@ Before declaring any task complete:
   - Clean redundant comments and workarounds with **`no-comments`**.
   - Prune agent-facing instructions and convert enforceable rules into tests/types with **`no-prose`**.
   - Format all communications and documentation with **`unslop`**.
-
-### Phase 8: Post-Task Reflection & Skill Evolution
-- After completing complex sessions or fixing regressions, run **`reflect`** to mine durable learnings and propose targeted improvements to skills in `skills/`.
-- Never modify skills automatically; present *Accepted/Rejected/Backlog* proposals and wait for explicit user approval.
