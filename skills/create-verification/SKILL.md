@@ -5,7 +5,7 @@ description: Generate a project-local skill that drives an app the way a user do
 
 # Create verification
 
-Produce `<skills dir>/verify-<app>/`, written for an agent reading it cold, mid-task. Use the harness's skills directory.
+Produce `<project-root>/.pi/skills/verify-<app>/` (or `<project-root>/.agents/skills/verify-<app>/`), written for an agent reading it cold, mid-task. Always write to the project-local skills directory, NEVER to the global/user skills directory (`~/.pi/agent/skills/` or `~/.agents/skills/`). Create the directory if it does not exist.
 
 ## Safety first
 Verification must never send real orders, spend money, message real people or change live data. Use paper, sandbox or local modes, and confirm by observation (endpoint, account ID, network) that the mode is real. Do not trust the flag name. If safety cannot be confirmed, stop and say so. Keep secrets out of evidence.
