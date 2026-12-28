@@ -24,25 +24,20 @@ dstack/
 │   ├── pi-swarm-suite/                   # Multi-agent swarm orchestration suite for pi
 │   └── mcness/                           # Context evaluation harness & signal recording suite
 │
-├── skills/                               # Operational skills, principles & playbooks
+├── skills/                               # Portable operational skills, principles & playbooks
 │   ├── dstack-mode/                      # Master engineering orchestrator & execution playbook
-│   ├── benchmark-checklist/              # Performance measurement validation checklist
-│   ├── create-formal-verification/       # Formal verification generator for critical invariants (TLA+/Lean)
-│   ├── create-verification/              # Project-local verification skill generator
-│   ├── grill/                            # Relentless one-question-at-a-time alignment & clarification
-│   ├── how/                              # Codebase architecture, runtime, and data flow walkthroughs
-│   ├── maintain-formal-verification/     # Upkeep and sync loop for formal verification models
-│   ├── maintain-verification/            # Upkeep loop for project verification skills and feature maps
-│   ├── no-comments/                      # Audit comments, eliminate symptom guards, encode constraints
-│   ├── no-prose/                         # Audit agent prose, replace text rules with code/types/lints
-│   ├── principle-*/                      # 25 core operational principles (see below)
-│   ├── recall/                           # Rebuild working context from prior sessions & git state
-│   ├── reframe/                          # Calibrate expert terminology & borrow neighboring patterns
-│   ├── statechart/                       # TLA+ model checking & Lean 4 proof visualization to Mermaid
-│   ├── teach/                            # Deep educational explanations combining mechanism & rationale
-│   ├── typescript-best-practices/        # Concrete TypeScript type system & architectural patterns
-│   ├── unslop/                           # Writing rules to eliminate AI patterns, jargon, and chatbot slop
-│   └── why/                              # Rationale, design trade-offs, and historical context analysis
+│   └── ...                               # (principles, verification, investigation skills)
+│
+├── agents/                               # Portable sub-agent role contracts & specifications
+├── tools/                                # Portable standalone CLI utilities & scripts
+│
+├── harnesses/                            # Harness-specific runtime adapters & glue code
+│   └── pi/
+│       └── extensions/                   # Pi-specific extensions & event hooks
+│
+├── scripts/
+│   ├── sync.sh                           # Central sync script (--harness pi)
+│   └── sync-skills.sh                    # Wrapper for backward compatibility
 │
 ├── AGENTS.md                             # Repository-level guidelines for AI agents
 └── README.md

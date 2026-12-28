@@ -19,7 +19,14 @@ The core mission is eliminating hallucinated progress, sloppy reasoning, and unv
 
 ## 3. Repository Layout & Contribution Guidelines
 
-### 3.1 Tools & Applications (`apps/`)
+### 3.1 Architecture Layers & Directory Layout
+- **`apps/`**: Submodules for standalone, multi-harness engines with their own test suites and release cycles (e.g. `apps/mcness`, `apps/pi-swarm-suite`).
+- **`skills/`**: Portable agent skills and principles (`SKILL.md`), independent of any specific harness.
+- **`agents/`**: Portable sub-agent role contracts and specifications (`*.md`).
+- **`tools/`**: Portable standalone CLI utilities and scripts (invokable via bash/MCP).
+- **`harnesses/<name>/`**: Thin runtime adapters and glue code specific to a harness (e.g. `harnesses/pi/extensions/` for Pi extension hooks).
+
+### 3.2 Tools & Applications (`apps/`)
 - Tools in `apps/` are linked as **git submodules** (e.g., `apps/pi-swarm-suite`, `apps/mcness`).
 - When adding a new tool:
   1. Add it as a git submodule: `git submodule add <repo-url> apps/<app-name>`.
@@ -27,7 +34,7 @@ The core mission is eliminating hallucinated progress, sloppy reasoning, and unv
   3. Wire its commands/tools into `skills/dstack-mode/SKILL.md` if it provides new orchestration capabilities.
 - When working within an app in `apps/`, adhere to that app's specific testing and development workflow. Ensure submodule pointers in `dstack` are updated intentionally.
 
-### 3.2 Skills & Principles (`skills/`)
+### 3.3 Skills & Principles (`skills/`)
 - Every skill resides in `skills/<skill-name>/SKILL.md` with clean YAML frontmatter:
   ```yaml
   ---
@@ -38,7 +45,7 @@ The core mission is eliminating hallucinated progress, sloppy reasoning, and unv
 - Use `disable-model-invocation: true` for principles or internal sub-skills meant to be invoked via orchestrators (`dstack-mode`) rather than directly as user tools.
 - Principles (`skills/principle-*`) must be concrete: include bad vs. good patterns, rationale, and actionable verification steps.
 - Native Integration: Subagent workflows must use `pi-swarm-suite` tools (`swarm_agent`, `swarm_delegate`, `swarm_team`, `swarm_workflow`). Writers must be isolated with `worktree: true` or scoped to non-overlapping paths.
-- Skill Synchronization: Run `./scripts/sync-skills.sh` after adding or editing skills to deploy them to `~/.pi/agent/skills/`.
+- Synchronization: Run `./scripts/sync.sh --harness pi` after adding or editing skills, agents, or extensions to deploy them to `~/.pi/agent/`.
 
 ## 4. Verification Gate (Definition of Done)
 
