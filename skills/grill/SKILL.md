@@ -1,6 +1,7 @@
 ---
 name: grill
 description: Relentless one-question-at-a-time interview that drives a rough idea or confusing situation to crystal-clear shared understanding before any implementation. Use when the user explicitly asks to be grilled, invokes /skill:grill, or asks to be interviewed/questioned about a plan, design, or decision. Never trigger on your own initiative.
+disable-model-invocation: true
 ---
 
 # Grill — relentless interview to crystal clarity

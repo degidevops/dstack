@@ -1,7 +1,7 @@
 ---
 name: recall
 description: "Reconstruct recent working context from pi session history, live git state, and the shared record (commits, PRs, issues), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Recall
