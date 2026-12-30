@@ -25,7 +25,7 @@ done
 echo "=== Syncing dstack artifacts (target harness: ${HARNESS}) ==="
 
 if [[ "${HARNESS}" == "pi" ]]; then
-  DEST_BASE="${HOME}/.pi/agent"
+  DEST_BASE="${PI_AGENT_DIR:-${HOME}/.pi/agent}"
 
   # 1. Sync skills (portable)
   SKILLS_SRC="${REPO_ROOT}/skills"

@@ -100,6 +100,6 @@ Before declaring any task complete:
   - Format all communications and documentation with **`unslop`**.
 
 ### Phase 8: Telemetry & Self-Evolution Integration (`mcness`)
-- For long-running sessions, regressions, or tool failures:
-  - Verify that execution anomalies and corrections are captured into the signal ledger (`evolution/ledger/signals.jsonl`).
-  - Rely on out-of-band `mcness` watcher daemons (`evolution/builder/watch.ts`) to run deterministic benchmarks, cluster failures, and propose L3 mutations safely under L1 constitutional gates.
+- Session anomalies and corrections are captured out-of-band from Pi transcripts (including `pi-swarm-suite` worker sessions under `.pi/swarm/teams/`) into the global ledger (`~/.mcness/signals.jsonl`).
+- The out-of-band watcher (`evolution/builder/watch.ts`) runs deterministic benchmarks, clusters signals, synthesizes L3 proposals through a 3-role swarm pipeline (Researcher → Planner → Reviewer, with Headless fallback), and applies them only under worktree isolation and L1 constitutional gates.
+- Deployed `pi-swarm-suite` agent contracts mirror into `dstack/agents/` and sync to the Pi agent root; verify with the `mcness` test suite, `verify-mcness`, and the dashboard.
