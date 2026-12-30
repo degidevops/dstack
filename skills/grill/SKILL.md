@@ -1,7 +1,7 @@
 ---
 name: grill
-description: Relentless one-question-at-a-time interview that drives a rough idea or confusing situation to crystal-clear shared understanding before any implementation. Use when the user explicitly asks to be grilled, invokes /skill:grill, or asks to be interviewed/questioned about a plan, design, or decision. Never trigger on your own initiative.
-disable-model-invocation: true
+description: "Relentless one-question-at-a-time interview that drives a rough idea or confusing situation to crystal-clear shared understanding before any implementation. Use BEFORE acting whenever a request is materially ambiguous: vague verbs or goals (fix, clean up, improve, refactor, optimize, make it better), missing target/scope/constraints/output/success criteria, multiple interpretations that would produce different work, or a rough/uncertain idea. Ask one clarifying question at a time instead of assuming. Also use when the user asks to be grilled, interviewed, or questioned about a plan, design, or decision."
+disable-model-invocation: false
 ---
 
 # Grill — relentless interview to crystal clarity
@@ -10,7 +10,7 @@ Goal: reach shared, unambiguous understanding of what the user wants before any 
 
 ## Core rules
 
-1. **Manual trigger only.** This skill runs because the user asked for it. Within the session, drive it proactively and relentlessly.
+1. **Autonomous on material ambiguity.** Start grilling without asking permission when a request is materially ambiguous. Treat it as materially ambiguous when several reasonable interpretations would produce different work; the target, scope, constraints, output format, or success criteria are unspecified and only the user can settle them; vague verbs or goals (fix, clean up, improve, refactor, optimize, make it better) leave the outcome open; or the user presents a rough, uncertain, or contradictory idea. Load this skill before editing, writing, or executing work, and ask the first clarifying question instead of silently assuming a default. If material ambiguity appears mid-task, stop before the next edit and grill. Do not trigger for cosmetic details or when one interpretation is forced by the repo. Also run when the user asks to be grilled or interviewed. Within the session, drive it proactively and relentlessly.
 2. **One question at a time.** Ask exactly one question per message. Wait for the answer before the next. Never batch questions.
 3. **Every question ships with a recommendation.** Give 2–4 concrete options plus a recommended answer and a one-line reason. The user can accept with "yes" / "lanjut".
 4. **Order by impact, respect dependencies.** Start with the highest-impact decisions first (scope, goals, architecture, data, failure modes, cost). A question whose prerequisite is unsettled must wait until its dependency is resolved.

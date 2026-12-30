@@ -1,6 +1,7 @@
 ---
 name: create-formal-verification
 description: Generate a project-local skill that formally verifies the code where a bug costs most and tests reach least. Use for "model-check this race", "prove this invariant", duplicate orders, retries, state machines, concurrency, or risk limits that ordinary tests cannot cover.
+disable-model-invocation: true
 ---
 <!-- Adapted from pstack (github.com/cursor/plugins, commit 3f7f415). MIT License, Copyright (c) 2026 Lauren Tan. See the upstream pstack/LICENSE. -->
 

@@ -1,6 +1,7 @@
 ---
 name: maintain-verification
 description: "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR/commit of proven corrections. Use for /maintain-verification or \"audit the verify skill\"."
+disable-model-invocation: true
 ---
 <!-- Adapted from pstack (github.com/cursor/plugins). MIT License, Copyright (c) 2026 Lauren Tan. See upstream pstack/LICENSE. -->
 

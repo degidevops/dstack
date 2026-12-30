@@ -1,7 +1,7 @@
 ---
 name: reframe
 description: "Teach the expert words for what the operator is building, borrow terms and patterns from neighboring fields that solved the same problem, then rewrite their requirements with them. Use for /reframe or during Phase 1 clarification."
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Reframe

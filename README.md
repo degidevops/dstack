@@ -66,7 +66,7 @@ Evaluation harness and telemetry recorder for agentic execution:
 
 ## Core Principles for Rigorous AI Agents
 
-`dstack` houses 25 foundational principles under `skills/principle-*`:
+`dstack` houses 24 foundational principles under `skills/principle-*`, plus investigation, clarification, and hygiene skills:
 
 1. **Verify Over Assume**: Never accept "it compiles" or self-reports. Validate directly on the real artifact (`principle-prove-it-works`).
 2. **Read Before Modifying**: Trace mechanisms (`how`) and uncover historical rationale (`why`) before touching code.

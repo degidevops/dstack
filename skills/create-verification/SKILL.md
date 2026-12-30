@@ -1,6 +1,7 @@
 ---
 name: create-verification
 description: Generate a project-local skill that drives an app the way a user does and captures proof - web, CLI, API, bot or library, on any platform including Termux. Use for "make a verify skill", "how do we prove this works", or when a project has no scripted way to show behaviour.
+disable-model-invocation: true
 ---
 
 # Create verification
