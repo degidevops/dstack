@@ -22,7 +22,7 @@ The repository is structured into two complementary pillars: **Applications / To
 dstack/
 ├── apps/                                 # Custom agentic tools & harnesses (git submodules)
 │   ├── pi-swarm-suite/                   # Multi-agent swarm orchestration suite for pi
-│   └── mcness/                           # Context evaluation harness & signal recording suite
+│   └── mcness/                           # Self-evolving harness for pi coding agents
 │
 ├── skills/                               # Portable operational skills, principles & playbooks
 │   ├── dstack-mode/                      # Master engineering orchestrator & execution playbook
@@ -57,10 +57,10 @@ Advanced multi-agent coordination and swarm orchestration extension for `pi`:
 - **Fan-Out Workflows (`swarm_workflow`)**: Declarative map-reduce multi-stage pipelines with journaled state and resumable execution.
 
 ### 2. [`mcness`](apps/mcness)
-Evaluation harness and telemetry recorder for agentic execution:
-- **Signal Recording**: Capture prompt/cache telemetry, tool-call metrics, and contextual efficiency signals.
-- **Context Management Benchmarking**: Verify compression efficacy, token savings, and retention of critical task objectives.
-- **Harness & Sanity Testing**: Continuous integration testing for agent skills, extensions, and workflows.
+Self-evolving harness for `pi` coding agents:
+- **Out-of-Band Reflection**: Ingests Pi session transcripts, tool failures, rework, capability denials, and corrections into the global signal ledger (`~/.mcness/signals.jsonl`), including `pi-swarm-suite` worker sessions.
+- **Swarm-Aware Self-Evolution**: Propagates swarm context (`agent`, `team`, `taskId`, `worktree`) into signals and synthesizes L3 patches through a 3-role swarm pipeline (Researcher → Planner → Reviewer) with Headless fallback.
+- **Constitutional Evolution & Verification**: Deterministic benchmarks, worktree-isolated evaluation, TLA+ lifecycle invariants, deployment mirroring into `dstack`, and a local dashboard.
 
 ---
 
