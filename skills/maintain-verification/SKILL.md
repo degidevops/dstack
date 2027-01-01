@@ -1,6 +1,6 @@
 ---
 name: maintain-verification
-description: "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR/commit of proven corrections. Use for /maintain-verification or \"audit the verify skill\"."
+description: "Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR/commit of proven corrections. Use when maintaining an existing verification skill or asked to \"audit the verify skill\"."
 disable-model-invocation: true
 ---
 <!-- Adapted from pstack (github.com/cursor/plugins). MIT License, Copyright (c) 2026 Lauren Tan. See upstream pstack/LICENSE. -->
@@ -19,11 +19,11 @@ Pick one, and say which:
 
 ## Edit scope
 
-Only edit the project-local verification skill's own directory (located in `<project-root>/.pi/skills/verify-<app>/` or `<project-root>/.agents/skills/verify-<app>/`: its SKILL.md, features/, and any harness scripts it owns). Never edit product code during a run: a behavior the map describes that the app no longer does is either doc drift (fix the map) or a product regression (report it, don't paper over it in docs).
+Only edit the project-local verification skill's own directory (located in the project-local skill directory used by the active harness, default `<project-root>/.agents/skills/verify-<app>/`: its SKILL.md, features/, and any harness scripts it owns). Never edit product code during a run: a behavior the map describes that the app no longer does is either doc drift (fix the map) or a product regression (report it, don't paper over it in docs).
 
 ## Pass
 
-0. **Locate the target.** Find the verification skill to maintain: the project-local skill inside `<project-root>/.pi/skills/` or `<project-root>/.agents/skills/` whose body has launch/drive sections and a feature map (usually `verify-*/`). Several candidates → ask which one; none → stop and point at `create-verification` instead of inventing a target.
+0. **Locate the target.** Find the verification skill to maintain: the skill inside the project-local skill directory used by the active harness (default `<project-root>/.agents/skills/`) whose body has launch/drive sections and a feature map (usually `verify-*/`). Several candidates → ask which one; none → stop and point at `create-verification` instead of inventing a target.
 
 1. **Index hygiene.** Read the feature map README and glob its sibling files. Fix missing, extra, duplicate, or dead entries. Lightweight; no generated inventory.
 

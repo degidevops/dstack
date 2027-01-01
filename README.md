@@ -100,16 +100,16 @@ Self-evolving harness for `pi` coding agents:
 
 ## Master Orchestrator: `dstack-mode`
 
-Invoke **`dstack-mode`** (`/dstack-mode`) for complex engineering tasks. It routes tasks through disciplined lifecycle phases:
+Invoke **`dstack-mode`** for complex engineering tasks. It routes tasks through disciplined lifecycle phases:
 0. **Context Recovery**: Rebuild working context when resuming work (`recall`).
 1. **Clarification & Alignment**: Relentless scoping & domain terminology calibration (`grill`, `reframe`).
 2. **Investigation**: Tracing mechanism (`how`) and intent (`why`).
 3. **Architecture & Domain Modeling**: (`foundational-thinking`, `model-the-domain`, `boundary-discipline`, `type-system-discipline`, `typescript-best-practices`).
 4. **Implementation**: Minimal diffs and structural levers (`subtract-before-you-add`, `laziness-protocol`, `build-the-lever`, `sequence-verifiable-units`).
 5. **Debugging & Root Cause**: Deep root-cause tracing (`fix-root-causes`, `attack-the-premise`, `explain-the-number`, `benchmark-checklist`).
-6. **Swarm Execution**: Multi-agent delegation via `pi-swarm-suite` (`swarm_delegate`, `swarm_team`, `swarm_workflow`).
+6. **Multi-Agent Orchestration**: Delegate through the active harness's subagents or parallel workers with explicit scopes and worktree isolation.
 7. **Verification & Quality Gate**: Direct proof on real artifacts (`prove-it-works`, `create-verification`, `create-formal-verification`, `statechart`, `no-comments`, `no-prose`, `unslop`).
-8. **Telemetry & Self-Evolution**: Out-of-band benchmark validation and environment mutation via `mcness`.
+8. **Telemetry & Self-Evolution**: Optional out-of-band benchmark validation and proposal review when the project includes a telemetry pipeline.
 
 ---
 
