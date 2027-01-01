@@ -52,7 +52,7 @@ Custom tools and runtimes maintained as submodules to empower agent capabilities
 ### 1. [`pi-swarm-suite`](apps/pi-swarm-suite)
 Advanced multi-agent coordination and swarm orchestration extension for `pi`:
 - **Role Definition (`swarm_agent`)**: Define least-privilege, project-local subagents dynamically.
-- **Independent Delegation (`swarm_delegate`)**: Parallel execution of independent audit, test, and research tasks.
+- **Independent Delegation (`swarm_delegate`)**: Parallel execution of independent audit, test, and research tasks. Interactive sessions start runs in the background by default (`async: false` forces sync); collect with `swarm_delegate_wait`, stop with `swarm_delegate_cancel`, inspect with `/swarm fleet`, and resume failed/cancelled runs with `resumeFrom`. Delegate workers may nest delegation up to `delegate.maxDepth` (default 2).
 - **Team Coordination (`swarm_team`)**: Multi-agent task graph with dependency tracking, git worktree isolation, plan approval, and review gates.
 - **Fan-Out Workflows (`swarm_workflow`)**: Declarative map-reduce multi-stage pipelines with journaled state and resumable execution.
 
