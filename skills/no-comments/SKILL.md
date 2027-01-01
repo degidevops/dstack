@@ -1,6 +1,6 @@
 ---
 name: no-comments
-description: "Audit codebase comments, eliminate redundant comments and symptom workarounds, and encode true constraints into structural checks. Use for /no-comments."
+description: "Audit codebase comments, eliminate redundant comments and symptom workarounds, and encode true constraints into structural checks. Use when auditing codebase comments or removing redundant comments."
 disable-model-invocation: true
 ---
 
@@ -15,7 +15,7 @@ Use the caller's files or diff. Otherwise use the current diff against the base 
 ## Steps
 
 1. **Delegate review to an auditor subagent**:
-   Spawn a read-only auditor using `swarm_delegate` with a dedicated role:
+   Spawn a read-only auditor with a dedicated role if the active harness supports subagents; otherwise audit the comments directly:
    - Identify redundant comments (explaining obvious code).
    - Identify comments explaining workarounds for bugs (violating `principle-fix-root-causes`).
    - Identify constraint comments (`do not remove`, `do not change wording`, etc.).
@@ -24,7 +24,7 @@ Use the caller's files or diff. Otherwise use the current diff against the base 
 2. **Inspect findings**:
    - Reject flags on intentional architectural patterns that are genuinely unencodable.
    - Reject flags that attempt to keep workaround comments instead of fixing root causes.
-   - For ambiguous `do not remove` comments, trace the symbol's history (`git log -S`, `/why`). If a keep cannot be justified, delete the comment.
+   - For ambiguous `do not remove` comments, trace the symbol's history (`git log -S`, or use the `why` skill). If a keep cannot be justified, delete the comment.
 
 3. **Fix trivial accepted flags**:
    Delete redundant comments, dead code paths, or obsolete parameter docs directly.

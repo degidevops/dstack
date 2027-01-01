@@ -1,18 +1,26 @@
 ---
 name: dstack-mode
-description: "Master engineering orchestrator and execution playbook for dstack. Enforces disciplined reasoning, operational principles, investigation workflows, and multi-agent swarm execution across all tasks. Use for /dstack-mode or when starting complex engineering work."
+description: "Master engineering orchestrator and execution playbook for dstack. Enforces disciplined reasoning, operational principles, investigation workflows, and multi-agent orchestration across all tasks. Use when starting complex engineering work or when asked to run dstack-mode."
 ---
 
 # dstack-mode — Rigorous Agent Orchestrator
 
-`dstack-mode` is the master execution playbook for building and operating rigorous, hallucination-free AI agents. It integrates foundational operational principles, structured investigation, multi-agent orchestration (`pi-swarm-suite`), and verifiable proof of completion.
+`dstack-mode` is the master execution playbook for building and operating rigorous, hallucination-free AI agents. It integrates foundational operational principles, structured investigation, multi-agent orchestration, and verifiable proof of completion.
+
+## Loading dstack skills
+
+Some skills are hidden from automatic selection on purpose.
+When this playbook routes to one, read `<name>/SKILL.md` from the
+directory that contains this skill's folder, then follow it.
+Do not skip a step because the skill is not in your skill list.
+This also applies when a loaded skill refers to another one.
 
 ## Core Directives
 
 1. **Verify Over Assume**: Never assume state, file existence, or execution success without concrete verification (`principle-prove-it-works`).
 2. **Read Before Modifying**: Fully understand context, runtime flow, and conventions before proposing or applying changes (`how`, `why`).
 3. **Structured Investigation First**: Clarify ambiguous requirements relentlessly before writing code (`grill`).
-4. **Isolate and Parallelize Safely**: Use `pi-swarm-suite` (`swarm_delegate`, `swarm_team`, `swarm_workflow`) with explicit file scopes and worktrees (`principle-separate-before-serializing-shared-state`).
+4. **Isolate and Parallelize Safely**: Delegate through the active harness's subagents or parallel workers with explicit file scopes and worktree isolation (`principle-separate-before-serializing-shared-state`).
 5. **No Slop & No Fluff**: Communicate with direct, active, unpadded technical precision (`unslop`, `no-comments`, `no-prose`).
 
 ---
@@ -74,21 +82,22 @@ Before modifying logic or introducing new state:
 - **`principle-attack-the-premise`**: When two or more fixes for the same issue fail, stop and challenge the underlying premise.
 - **`principle-explain-the-number`** & **`benchmark-checklist`**: Validate every performance measurement against hardware limiters and rule out noise or cached runs.
 
-### Phase 6: Multi-Agent Swarm Orchestration (`pi-swarm-suite`)
-When a task is large enough to parallelize or requires independent audit, choose the tool based on task shape:
-- **Rule Definition**: Define project-local roles with `swarm_agent` (`action: "define"`) with least-privilege tool allowlists and explicit scope/output contracts.
+### Phase 6: Multi-Agent Orchestration
+When a task is large enough to parallelize or requires independent audit, choose the delegation mode based on task shape. Use the active harness's delegation capabilities when available; if it has none, work sequentially or use the smallest available isolation.
+- **Rule Definition**: Define project-local roles with least-privilege tool allowlists and explicit scope/output contracts. Use the active harness's built-in roles when they fit; define a project role when a role will be reused.
 - **Task Delegation & Mode Routing**:
-  - **1–3 Quick, Self-Contained Checks / Edits** (narrow scope, synchronous) $\to$ **`swarm_delegate`**. Do not use `swarm_delegate` for multi-file batches or scans $>3$ items.
-  - **Multi-File Audits, Batch Investigations (>3 items), or Map-Reduce Reports** $\to$ **`swarm_workflow`** (Stage 1: `fanout`, Stage 2: `single` reduce; use `background: true` to keep lead thread responsive with journaled state).
-  - **Feature Implementation, Multi-Step Engineering, or Interdependent Modules** $\to$ **`swarm_team`** (shared task graph, dependency tracking, file scopes, and worktree isolation; use `background: true` in interactive sessions).
+  - **1–3 Quick, Self-Contained Checks / Edits** (narrow scope) $\to$ delegate to a single subagent or worker. In interactive sessions, prefer background execution when supported; collect, cancel, and resume failed or cancelled runs using the harness's run controls. Do not use single delegation for multi-file batches or scans $>3$ items.
+  - **Multi-File Audits, Batch Investigations (>3 items), or Map-Reduce Reports** $\to$ use a fan-out workflow with a final reduce stage; keep the lead thread responsive with journaled state when supported.
+  - **Feature Implementation, Multi-Step Engineering, or Interdependent Modules** $\to$ use a coordinated team or worker graph with shared task tracking, dependency tracking, file scopes, and worktree isolation; prefer background execution in interactive sessions when supported.
 - **Concurrency & Safety Guardrails**:
-  - Apply **`principle-separate-before-serializing-shared-state`**: Never assign overlapping files to parallel agents; isolate writers with `worktree: true` or distinct file scopes.
+  - Apply **`principle-separate-before-serializing-shared-state`**: Never assign overlapping files to parallel agents; isolate writers with git worktrees or distinct file scopes.
   - Apply **`principle-guard-the-context-window`**: Offload bulk exploration/payloads to workers; keep dense, scannable summaries in the lead thread.
-  - Never auto-merge team branches: leave merge decisions to operator review via `/swarm merge <team>`.
+  - Delegated workers may nest further delegation up to the active harness's configured depth limit without gaining lead-only tools.
+  - Never auto-merge team branches: leave merge decisions to operator review.
 
 ### Phase 7: Verification & Quality Gate (Definition of Done)
 Before declaring any task complete:
-- **`principle-prove-it-works`**: Mandatory gate. Verify on the real artifact (run the application, inspect database state, read the actual runtime value, review `git diff`). Never accept "it compiles" or self-reports.
+- **`principle-prove-it-works`**: Mandatory gate. Verify on the real artifact (run the application, inspect database state, read the actual runtime value, review `git diff`). Never accept "it compiles" or self-reports. Scripted/fake-model tests support verification but do not replace running the real harness/runtime and, for model-facing behavior, a real model.
 - **`principle-test-behavior-not-implementation`**: Assert what external consumers observe, not private helpers or call order.
 - **Automated Verification**:
   - User-facing flows $\to$ Generate or run **`create-verification`** / **`maintain-verification`**.
@@ -99,7 +108,9 @@ Before declaring any task complete:
   - Prune agent-facing instructions and convert enforceable rules into tests/types with **`no-prose`**.
   - Format all communications and documentation with **`unslop`**.
 
-### Phase 8: Telemetry & Self-Evolution Integration (`mcness`)
-- Session anomalies and corrections are captured out-of-band from Pi transcripts (including `pi-swarm-suite` worker sessions under `.pi/swarm/teams/`) into the global ledger (`~/.mcness/signals.jsonl`).
-- The out-of-band watcher (`evolution/builder/watch.ts`) runs deterministic benchmarks, clusters signals, synthesizes L3 proposals through a 3-role swarm pipeline (Researcher → Planner → Reviewer, with Headless fallback), and applies them only under worktree isolation and L1 constitutional gates.
-- Deployed `pi-swarm-suite` agent contracts mirror into `dstack/agents/` and sync to the Pi agent root; verify with the `mcness` test suite, `verify-mcness`, and the dashboard.
+### Phase 8: Telemetry & Self-Evolution Integration (Optional)
+When the project includes a telemetry or self-evolution pipeline:
+- Capture session anomalies and corrections out-of-band into the project's telemetry ledger; telemetry writes must not block the task.
+- Run deterministic benchmarks and cluster signals before synthesizing proposals. Route proposals through separate research, planning, and review roles, with a headless fallback when interactive review is unavailable.
+- Apply proposals only under worktree isolation and explicit safety or constitutional gates.
+- Mirror agent role contracts into the repository's agent specs and verify them with the project's test suite and verification skill.

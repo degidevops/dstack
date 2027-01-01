@@ -1,6 +1,6 @@
 ---
 name: recall
-description: "Reconstruct recent working context from pi session history, live git state, and the shared record (commits, PRs, issues), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work."
+description: "Reconstruct recent working context from session history, live git state, and the shared record (commits, PRs, issues), then hand back a tight current-state brief. Use for 'recall my work on X', 'catch me up', 'what have I been working on', 'where did I leave off', before starting or resuming work."
 disable-model-invocation: false
 ---
 
@@ -11,11 +11,10 @@ disable-model-invocation: false
 Keep it tight and on-topic. Read only what the in-scope threads need, then stop.
 
 Your context lives in two records:
-1. **Your session history**: Holds what was done, decided, and attempted in prior `pi` sessions.
+1. **Your session history**: Holds what was done, decided, and attempted in prior sessions, when the active harness records them.
 2. **The shared record**: Holds source control history (`git log`, `git status`, branches, PRs), issue tracker, and test logs. A feature with a bug tail keeps most of its story here.
 
-Session transcripts for `pi` live at:
-`~/.pi/agent/sessions/--<workspace-slug>--/*.jsonl`
+Session history availability and location depend on the active harness. If the harness exposes transcripts or a session search, use it; otherwise rely on the shared record and say that session history was unavailable.
 
 1. **Classify, then route**:
    - Resuming a single active thread or reviewing current uncommitted work is a direct git inspection (`git status`, `git diff`), not this.
@@ -26,19 +25,8 @@ Session transcripts for `pi` live at:
    - State the scope back to the user. Never silently expand or shrink the scope.
 
 3. **Fan out across session history**:
-   - When multiple candidate sessions exist, spawn parallel read-only auditor subagents using `swarm_delegate`:
-     ```typescript
-     swarm_delegate({
-       tasks: [
-         {
-           task: "Search session transcripts for topic '<topic>' in ~/.pi/agent/sessions/...",
-           role: "You inspect past pi sessions. Report goal, key decisions, failed attempts, and artifacts. Read-only.",
-           tools: ["read", "grep", "find", "ls", "bash"]
-         }
-       ]
-     })
-     ```
-   - For one or two sessions, skip the fan-out and inspect directly. The main thread receives only concise findings.
+   - When multiple candidate sessions exist and the active harness supports subagents, delegate read-only inspection of each session to a parallel worker. Each worker reports goal, key decisions, failed attempts, and artifacts, and must not edit files.
+   - If the harness has no subagent support, or only one or two sessions are in scope, inspect them directly. The main thread receives only concise findings.
 
 4. **Sweep the shared record**:
    - Check git history for recent commits, active branches, stashes, and commit messages related to the topic (`git log -n 10 --oneline`, `git status`).

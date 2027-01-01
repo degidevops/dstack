@@ -42,7 +42,7 @@ The core mission is eliminating hallucinated progress, sloppy reasoning, and unv
   description: "Concise description stating what it does and when/how to use it."
   ---
   ```
-- Use `disable-model-invocation: true` for principles or internal sub-skills meant to be invoked via orchestrators (`dstack-mode`) rather than directly as user tools.
+- Set `disable-model-invocation: false` for principles and skills that the model should discover automatically (primary skills routed by `dstack-mode`). Set it to `true` only for skills intended to be invoked manually or loaded explicitly by an orchestrator via the `Loading dstack skills` protocol.
 - Principles (`skills/principle-*`) must be concrete: include bad vs. good patterns, rationale, and actionable verification steps.
 - Native Integration: Subagent workflows must use `pi-swarm-suite` tools (`swarm_agent`, `swarm_delegate`, `swarm_team`, `swarm_workflow`). Writers must be isolated with `worktree: true` or scoped to non-overlapping paths.
 - Synchronization: Run `./scripts/sync.sh --harness pi` after adding or editing skills, agents, or extensions to deploy them to `~/.pi/agent/`.

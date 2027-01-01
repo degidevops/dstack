@@ -10,4 +10,4 @@ disable-model-invocation: false
 
 **Pattern:**
 - **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
-- **Route bulk to isolated workers.** Offload large file reads, long log traces, or repo-wide scans to subagents (`swarm_delegate` / `swarm_workflow`). Keep dense summaries in the lead session, not raw payloads.
+- **Route bulk to isolated workers.** Offload large file reads, long log traces, or repo-wide scans to subagents or parallel workflows when the active harness supports them. Keep dense summaries in the lead session, not raw payloads.

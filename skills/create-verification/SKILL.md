@@ -1,12 +1,12 @@
 ---
 name: create-verification
 description: Generate a project-local skill that drives an app the way a user does and captures proof - web, CLI, API, bot or library, on any platform including Termux. Use for "make a verify skill", "how do we prove this works", or when a project has no scripted way to show behaviour.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 
 # Create verification
 
-Produce `<project-root>/.pi/skills/verify-<app>/` (or `<project-root>/.agents/skills/verify-<app>/`), written for an agent reading it cold, mid-task. Always write to the project-local skills directory, NEVER to the global/user skills directory (`~/.pi/agent/skills/` or `~/.agents/skills/`). Create the directory if it does not exist.
+Produce `verify-<app>/` inside the project-local skill directory used by the active harness (default `<project-root>/.agents/skills/`), written for an agent reading it cold, mid-task. Always write to the project-local skills directory, NEVER to the global/user skills directory. Create the directory if it does not exist.
 
 ## Safety first
 Verification must never send real orders, spend money, message real people or change live data. Use paper, sandbox or local modes, and confirm by observation (endpoint, account ID, network) that the mode is real. Do not trust the flag name. If safety cannot be confirmed, stop and say so. Keep secrets out of evidence.

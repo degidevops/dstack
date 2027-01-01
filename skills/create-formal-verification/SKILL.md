@@ -1,13 +1,13 @@
 ---
 name: create-formal-verification
 description: Generate a project-local skill that formally verifies the code where a bug costs most and tests reach least. Use for "model-check this race", "prove this invariant", duplicate orders, retries, state machines, concurrency, or risk limits that ordinary tests cannot cover.
-disable-model-invocation: true
+disable-model-invocation: false
 ---
 <!-- Adapted from pstack (github.com/cursor/plugins, commit 3f7f415). MIT License, Copyright (c) 2026 Lauren Tan. See the upstream pstack/LICENSE. -->
 
 # Create formal verification
 
-Verify ONE property and leave `<project-root>/.pi/skills/verify-formal-<area>/` (or `<project-root>/.agents/skills/verify-formal-<area>/`) so the next agent can recheck it. Always write to the project-local skills directory, NEVER to the global/user skills directory (`~/.pi/agent/skills/` or `~/.agents/skills/`). Create the directory if it does not exist. Do not change product code unless asked. Answer in the user's language.
+Verify ONE property and leave `verify-formal-<area>/` inside the project-local skill directory used by the active harness (default `<project-root>/.agents/skills/`) so the next agent can recheck it. Always write to the project-local skills directory, NEVER to the global/user skills directory. Create the directory if it does not exist. Do not change product code unless asked. Answer in the user's language.
 
 ## 1. Choose the target
 A promise the code makes, where a break does real harm and tests rarely reach the case. Pick the most important, not the easiest. Use how and why, if present, to confirm the promise is intended and not just current behaviour. State the property and the harm in one plain sentence each.
@@ -36,7 +36,7 @@ Break a copy of the model the way the code could break (remove a guard, reorder 
 - If a statechart skill exists, use it to read the result.
 
 ## 6. Write the project skill
-Place the skill inside the project root (`.pi/skills/verify-formal-<area>/` or `.agents/skills/verify-formal-<area>/`). Frontmatter (name, description with when to use it), then: property and harm; files and functions covered; model location; one rerun command; tool version; bounds and assumptions; how to tell a real bug from model drift; last synced commit (move it only after confirming the model still matches the code).
+Place the skill inside the project-local skill directory used by the active harness (default `.agents/skills/verify-formal-<area>/`). Frontmatter (name, description with when to use it), then: property and harm; files and functions covered; model location; one rerun command; tool version; bounds and assumptions; how to tell a real bug from model drift; last synced commit (move it only after confirming the model still matches the code).
 
 ## 7. Prove it, then hand off
 Follow the new skill once on a scratch change that breaks the property. It must lead the reader to update the model and catch the break; a fixed model does not notice code changes by itself. Revert. Report the target, tool and reason, findings, bounds, rerun command and gaps.
